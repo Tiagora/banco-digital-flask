@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Banco Logo">
+        <h1>Banco Digital Alves</h1>
+    </header>
+
+    <div class="saldo">
+        <h2>Saldo Atual</h2>
+        <p>R$ {{ "%.2f"|format(saldo) }}</p>
+    </div>
+
+    {% if mensagem %}
+        <div class="mensagem">{{ mensagem }}</div>
+    {% endif %}
+
+    <div class="acoes">
+        <form method="POST">
+            <input type="hidden" name="operacao" value="depositar">
+            <input type="number" step="0.01" name="valor" placeholder="Valor do depósito" required>
+            <button type="submit">Depositar</button>
+        </form>
+
+        <form method="POST">
+            <input type="hidden" name="operacao" value="sacar">
+            <input type="number" step="0.01" name="valor" placeholder="Valor do saque" required>
+            <button class="sacar" type="submit">Sacar</button>
+        </form>
+    </div>
+
+    <div class="extrato">
+        <h2>Extrato</h2>
+        {% if extrato %}
+            <ul>
+                {% for item in extrato %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhuma movimentação realizada.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

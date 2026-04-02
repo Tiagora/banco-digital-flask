@@ -1,0 +1,81 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    width: 400px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header img {
+    width: 60px;
+}
+
+.saldo {
+    background: #1e3a8a;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.mensagem {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.acoes form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.acoes input {
+    flex: 1;
+    padding: 8px;
+}
+
+.acoes button {
+    padding: 8px 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.acoes button.sacar {
+    background: #dc2626;
+}
+
+.extrato {
+    margin-top: 15px;
+}
+
+.extrato ul {
+    list-style: none;
+    padding: 0;
+}
+
+.extrato li {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 5px 0;
+}
